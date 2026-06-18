@@ -74,14 +74,15 @@ def _find_data_start(sheet, header_row: int, name_col: int) -> int:
     return row
 
 
-def process_workbook(file_obj):
+def process_workbook(file_obj, keep_vba: bool = False):
     """Process an Amazon offers report.
 
-    `file_obj` is a path or a file-like object containing the .xlsx data.
-    Returns (output_bytes, summary) where `summary` is a dict with
-    counters about what was changed.
+    `file_obj` is a path or a file-like object containing the .xlsx/.xlsm
+    data. Set `keep_vba=True` for macro-enabled (.xlsm) files so any
+    macros are preserved in the output. Returns (output_bytes, summary)
+    where `summary` is a dict with counters about what was changed.
     """
-    workbook = load_workbook(file_obj)
+    workbook = load_workbook(file_obj, keep_vba=keep_vba)
     sheet = _find_sheet(workbook)
     header_row, name_col, features_col = _find_header_columns(sheet)
 
